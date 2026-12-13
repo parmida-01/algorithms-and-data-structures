@@ -34,7 +34,7 @@ public class RingQueue implements Queue {
     public int popFront() {
         if(interval.isEmpty()) throw new IndexOutOfBoundsException("Error: no value left");
         int value = array.get(interval.getFrom());
-        interval = array.reportUsage((size() == 1) ? Interval.EmptyInterval.getEmptyInterval() : new Interval.NonEmptyInterval(interval.getFrom() + 1, interval.getTo()), size() - 1);
+        interval = array.reportUsage((size() == 1) ? Interval.EmptyInterval.getEmptyInterval() : new Interval.NonEmptyInterval((interval.getFrom() + 1) % array.getLength(), interval.getTo()), size() - 1);
         array.reportArray(result);
         return value;
     }

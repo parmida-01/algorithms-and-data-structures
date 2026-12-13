@@ -56,16 +56,13 @@ public interface DualPivotFinder {
 				Arrays.sort(copy);
 				int medianValue1 = copy[copy.length / 3];
 				int medianValue2 = copy[copy.length * 2 / 3];
-				int[] result = new int[2];
-				int found = 0;
-				for(int i = from; i <= end && found < 2; i++){
-					if(numbers[i] == medianValue1){
+				int[] result = {-1, -1};
+				for(int i = from; i <= end && (result[0] == -1 || result[1] == -1); i++){
+					if(result[0] == -1 && numbers[i] == medianValue1){
 						result[0] = i;
-						found++;
 					}
-					if(numbers[i] == medianValue2){
+					if(result[1] == -1 && numbers[i] == medianValue2){
 						result[1] = i;
-						found++;
 					}
 				}
 				return result;
@@ -88,7 +85,7 @@ public interface DualPivotFinder {
 					throw new IllegalArgumentException();
 				}
 				//Antwort
-				int[] result = new int[2];
+				int[] result = {-1, -1};
 				// Die Länge ohne das erste Element
 				int length = to - from;
 				// Schrittgröße
@@ -106,17 +103,13 @@ public interface DualPivotFinder {
 				// die mittige Werte finden
 				int medianValue1 = copy[numberOfConsideredElements / 3];
 				int medianValue2 = copy[numberOfConsideredElements * 2 / 3];
-				// flag um die Suche zu beenden
-				int found = 0;
 				// die Indizies im Original Array herausfinden
-				for(int i = from; i <= to && found < 2; i += step){
-					if(numbers[i] == medianValue1){
+				for(int i = from; i <= to && (result[0] == -1 || result[1] == -1); i += step){
+					if(result[0] == -1 && numbers[i] == medianValue1){
 						result[0] = i;
-						found++;
 					}
-					if(numbers[i] == medianValue2){
+					if(result[1] == -1 && numbers[i] == medianValue2){
 						result[1] = i;
-						found++;
 					}
 				}
 				return result;

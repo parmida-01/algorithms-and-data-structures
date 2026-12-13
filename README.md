@@ -25,7 +25,7 @@ My solutions to the programming exercises from the course **Grundlagen: Algorith
 
 | Project | What it does |
 |---|---|
-| [Comparison Sorts](03-sorting/comparison-sorts) | Selection sort, merge sort and quicksort with several pivot strategies, plus a benchmark against Java's own sort |
+| [Comparison Sorts](03-sorting/comparison-sorts) | Selection sort, merge sort, quicksort and dual-pivot quicksort with several pivot strategies, plus a benchmark against Java's own sort |
 | [Radix Sort](03-sorting/radix-sort) | Decimal radix sort, and a binary version that also handles negative numbers |
 
 ### 4. Heaps
@@ -74,11 +74,6 @@ java -cp build/classes/java/main gad.avl.AVLTree
 | (a,b)-Tree | `gad.abtree.ABTree` |
 
 Hashing with Chaining and Graph Algorithms have no demo.
-
-## Known limitations
-
-- `DualPivotQuicksort` is unfinished: it chooses its pivots but doesn't partition the array yet, so larger arrays stay unsorted.
-- `RingQueue` can throw an exception when elements are removed after the buffer has wrapped around.
 
 ## Credits
 
